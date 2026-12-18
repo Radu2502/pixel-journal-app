@@ -1,0 +1,32 @@
+{
+  "cross": {
+    "height": 30,
+    "width": 30,
+    "x": 14,
+    "y": 14
+  },
+  "dagger": {
+    "height": 32,
+    "width": 32,
+    "x": 21,
+    "y": 29
+  },
+  "frame": {
+    "height": 32,
+    "width": 32,
+    "x": 0,
+    "y": 0
+  },
+  "inkwell": {
+    "height": 32,
+    "width": 32,
+    "x": 10,
+    "y": 13
+  },
+  "quill": {
+    "height": 32,
+    "width": 32,
+    "x": 12,
+    "y": 29
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "name": "pixel-journal",
+
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {}
+  },
+
+  "remoteUser": "vscode",
+  "shutdownAction": "none",
+
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y libglib2.0-0t64 libnss3 libnspr4 libdbus-1-3 libatk1.0-0t64 libatk-bridge2.0-0t64 libcups2t64 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libpango-1.0-0 libcairo2 libasound2t64 && npx playwright install chromium",
+
+  "forwardPorts": [5173],
+  "appPort": ["5173:5173"],
+  "portsAttributes": {
+    "5173": {
+      "label": "Jurnal"
+    }
+  },
+
+  "mounts": [
+    "source=${localEnv:HOME}/Documents/Obsidian/vault-pixel-journal,target=/workspaces/vault,type=bind,consistency=cached"
+  ],
+
+  // Cheia PixelLab NU e aici, și nu din neglijență. `containerEnv` substituie
+  // numai `${localEnv:...}` și `${containerEnv:...}` — nu poate citi un fișier.
+  // `runArgs: ["--env-file", ...]` ar putea, dar dacă fișierul lipsește Docker
+  // refuză să pornească containerul: un secret opțional ar deveni motivul
+  // pentru care jurnalul nu se deschide, ceea ce calcă prioritatea 1.
+  //
+  // Deci cheia stă în `.devcontainer/pixellab.env`, ignorat de git, iar
+  // scriptul o citește el. Locul e ales pe o măsurătoare: `/IdeaProjects` și
+  // `/workspaces` sunt bind mounts de pe gazdă, `/home/vscode` nu e — de-aia
+  // `~/.bashrc`, unde stătea cheia până în iulie, a dispărut la reconstruirea
+  // din 30 august împreună cu ea.
+  "containerEnv": {
+    // The WebStorm backend sets XDG_CACHE_HOME=/.jbdevcontainer, so Playwright
+    // looked for Chromium there while postCreateCommand had installed it under
+    // the home cache. The browser suite then exited with "Executable doesn't
+    // exist" without running a single test — a silent pass, not a red suite.
+    "PLAYWRIGHT_BROWSERS_PATH": "/home/vscode/.cache/ms-playwright",
+  },
+
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "zsh",
+        "terminal.integrated.fontFamily": "MesloLGS NF"
+      }
+    },
+    "jetbrains": {
+      "backend": "WebStorm"
+    }
+  }
+}

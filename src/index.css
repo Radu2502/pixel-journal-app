@@ -1,0 +1,32 @@
+/*
+ * The only stylesheet in the application, and it has one rule.
+ *
+ * Everything else on screen is an inline style on the component that owns it,
+ * which is deliberate and stays that way: a second layout system arguing with
+ * those is how a page starts looking different depending on which file was
+ * edited last. This rule cannot be an inline style, because the element it
+ * applies to is not rendered by React.
+ *
+ * Why it exists, measured on 23 August rather than guessed: `html` and `body`
+ * both computed `rgba(0, 0, 0, 0)`, and the document was 1025px tall inside an
+ * 800px window. The desk that the backdrop paints is one viewport tall, so
+ * everything past 800px fell through to the white the browser paints behind a
+ * transparent body — a colour nobody had chosen, showing up as soon as the page
+ * scrolled.
+ *
+ * On `body` and not `html`: a background on the body propagates to the canvas
+ * the browser paints the whole window with, so the desk reaches past the
+ * document on every side, at any window size, with nothing to line up. That is
+ * also why no margin is reset here — the propagation makes the body's own box
+ * irrelevant, and resetting it would be a rule that changes layout without
+ * being asked to.
+ *
+ * The value is `WOOD` from `src/ui/backdropLayout.ts`, written a second time because
+ * a stylesheet cannot import a constant. It is the one duplicated colour in the
+ * project, and `pageBackground.test.ts` holds the two together — two values
+ * meaning one thing is exactly how `MAX_COLOURS` and `MAX_DAY_COLOURS` came
+ * apart, and that is not being repeated by accident here.
+ */
+body {
+  background-color: #432c19;
+}

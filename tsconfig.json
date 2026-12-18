@@ -1,0 +1,30 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    // "node" is here for the test files only — a test that pins timezone
+    // behaviour has to set process.env.TZ. Nothing under src/ that ships may
+    // import a Node module; the module boundaries are what enforce that.
+    "types": ["vitest/globals", "node"],
+
+    "forceConsistentCasingInFileNames": true,
+
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": false,
+
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": false,
+    "noEmit": true,
+    "tsBuildInfoFile": "./.tsbuild/app.tsbuildinfo"
+  },
+  "include": ["src", "vitest.setup.ts"]
+}

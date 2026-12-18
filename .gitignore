@@ -1,0 +1,32 @@
+node_modules/
+dist/
+_arhiva/brainstorm-v-anterioara/
+*.local
+.DS_Store
+.tsbuild/
+*.tsbuildinfo
+
+# Vitest browser mode writes these on failure
+__screenshots__/
+.vitest-attachments/
+.idea/
+
+# A git worktree of this repository, parked inside it by the tooling rather than
+# by the project. Its files are a second copy of src/, so an unanchored test
+# exclude let them join the suite once — 7ef2bcc — and `git status` has been
+# offering to commit them ever since.
+worktrees/
+
+# Full output of every browser-suite run, kept so an intermittent failure
+# arrives with a name. scripts/test-browser.sh writes and prunes these.
+.test-logs/
+
+# Cheia PixelLab. Fișierul e scris de mână și nu se comite NICIODATĂ.
+# Șablonul de alături, `pixellab.env.example`, se comite — el poartă formatul.
+.devcontainer/pixellab.env
+
+# Ce se întoarce de la PixelLab, înainte de repaletare. Nu e artă livrată.
+.pixellab-out/
+
+# Bytecode Python. Era urmărit din greșeală — inclusiv pentru module care nu mai există.
+__pycache__/

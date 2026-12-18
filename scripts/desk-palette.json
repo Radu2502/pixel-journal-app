@@ -1,0 +1,87 @@
+[
+  {
+    "name": "parchment",
+    "hex": "#e8dcc0",
+    "role": "The page, lit. Named outright by the visual budget and not chosen here. Top of the value scale: nothing in the decor is lighter than this, without exception."
+  },
+  {
+    "name": "flame",
+    "hex": "#f4cd71",
+    "role": "The candle, and the only light source in the application. Placed directly below the page rather than above it, because the page is the lightest thing and that rule is written without exceptions. Not a surface, so it belongs to no band."
+  },
+  {
+    "name": "parchment-mid",
+    "hex": "#dbcbac",
+    "role": "The page, between lit and unlit. Paper fibre and the first step of the fold into the gutter — 1,17:1 from the page, which is a step you only see gathered, never as a line."
+  },
+  {
+    "name": "parchment-shade",
+    "hex": "#ceba97",
+    "role": "The page, unlit: the far leaf, the gutter by the spine, and any pale object away from the candle. One flat step down and not a gradient, because at 4px there is no such thing as slightly lit."
+  },
+  {
+    "name": "parchment-deep",
+    "hex": "#c5ad84",
+    "role": "The page, deepest. Exists for one job the ramp could not do: the drawing leaf is already `parchment-shade`, so the fold into its gutter had nowhere to descend to."
+  },
+  {
+    "name": "gold",
+    "hex": "#bc9c4e",
+    "role": "Metal, lit: the gilt edge, the clasp, the metal corner, the watch case. The middle of the three value steps, and already what the backdrop paints its proof rectangle with."
+  },
+  {
+    "name": "gold-mid",
+    "hex": "#9c7f3d",
+    "role": "Metal, between crest and shade. The step from gold to gold-shade is 2,19:1 — too coarse to be a surface, so any modulation of it read as pattern rather than relief. This halves it."
+  },
+  {
+    "name": "gold-shade",
+    "hex": "#7d622c",
+    "role": "Metal, unlit. The other half of every metal fitting, so a clasp reads as an object rather than as a flat patch, without any smooth lighting anywhere."
+  },
+  {
+    "name": "wax",
+    "hex": "#863127",
+    "role": "The seal that marks the days she wrote. The one exception the budget names by hand, lowered towards sealing-wax red and kept below the page's value. Deliberately outside the three surface bands, because it is not a surface."
+  },
+  {
+    "name": "leather-light",
+    "hex": "#6a342e",
+    "role": "The skin, catching the candle. Leather had exactly one tone before this, so it could carry no fibre, no wear and no edge — it was a colour, not a material."
+  },
+  {
+    "name": "wood-light",
+    "hex": "#573921",
+    "role": "The desk, where the candle reaches it. Depth over the grain the budget already asks for, and the only tone above `wood` in the ramp."
+  },
+  {
+    "name": "wax-shade",
+    "hex": "#6e2820",
+    "role": "The seal and the candle, unlit. Wax was one tone, so a seal could only ever be a flat silhouette pressed on the page."
+  },
+  {
+    "name": "leather",
+    "hex": "#502621",
+    "role": "The closed cover and the bookmark. Pushed towards red on 23 August, from #502a21: the same saturation and the same HSL lightness, hue 11.5 to 6.4 degrees, so it is a hue move and not a value move. It now separates from the lit desk by hue almost alone — 1.02 to 1 by contrast — so the black outline is what makes a closed book read as an object, not its fill. Against the page, where the bookmark actually lies, it is 9.4 to 1."
+  },
+  {
+    "name": "wood",
+    "hex": "#432c19",
+    "role": "The desk, lit: the disc the candle throws on the table. Bottom of the three value steps. Darkened from #604024 on 23 August — the first tone read as too light for a desk, and this is old wood on the same hue, two steps down, not a move towards red."
+  },
+  {
+    "name": "leather-shade",
+    "hex": "#3c1d19",
+    "role": "The skin, in its own shadow, and what leather fibre is drawn with. The other half of turning one tone into a material."
+  },
+  {
+    "name": "wood-shade",
+    "hex": "#26190d",
+    "role": "The desk, unlit: everything outside the candle's disc, and the one-cell grain lines of the floor tiles. A hard edge against the lit wood, because the budget says a disc and not a cone. Darkened with the lit tone so the pair stays coherent."
+  },
+  {
+    "name": "outline",
+    "hex": "#150e09",
+    "role": "The single black outline every object is drawn with. Warm rather than pure black, so it belongs to the same room as the rest, and darker than everything else so nothing is ever outlined in a colour lighter than itself."
+  }
+]

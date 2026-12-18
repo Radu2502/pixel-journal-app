@@ -1,0 +1,421 @@
+:root {
+  --soot: #1c1410;
+  --bark: #3b2a18;
+  --leather: #7a5a34;
+  --gold: #c8a24a;
+  --parchment: #e6d5a8;
+  --bone: #f2ece0;
+  --blood: #7a2f24;
+  --rust: #b4553a;
+  --roll-h: 24px;
+  --roll-step: 6px;
+  /* The card's pixel unit. Tied to CELL_SIZE so the frame, the cells and the
+     rolls all sit on the same grid as the drawing canvas — the card is the
+     nearer surface, so its grain is equal to or coarser than the room's at
+     every supported stage scale. */
+  --card-px: 6px;
+  /* Allowance for everything inside the card that is neither roll nor body:
+     the banner, the mood row, and the card's own 1rem padding and 8px border.
+     It must be at least their real combined height — if it under-estimates, the
+     cap clamps again and content escapes the frame. */
+  --chrome-h: 8rem;
+  --body-min-h: 12rem;
+}
+
+body {
+  margin: 0;
+  background: var(--bark);
+  font-family: 'VT323', monospace;
+  color: var(--soot);
+}
+
+h1,
+.calendar-banner,
+.day-banner,
+button {
+  font-family: 'Jacquard 12', serif;
+}
+
+.calendar-screen,
+.day-screen {
+  /* border-box on BOTH: .calendar-screen was content-box, which would make the
+     real width 648 + border + padding and break the interior arithmetic. */
+  box-sizing: border-box;
+  width: 648px;
+  max-width: 100%;
+  margin: 2rem auto;
+  background: var(--parchment);
+  border: 24px solid var(--leather);
+  box-shadow: inset 0 0 0 2px var(--gold);
+  padding: 12px;
+}
+
+.day-screen {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 4rem);
+  /* min-height beats max-height, so this is what lets the card grow past a short
+     viewport and hand scrolling back to the window instead of spilling content
+     outside the frame. */
+  min-height: calc(var(--chrome-h) + 2 * var(--roll-h) + var(--body-min-h));
+}
+
+.day-body {
+  /* border-box matters: the roll padding must sit inside --body-min-h, or the
+     floor silently becomes 12rem + 2 * --roll-h and the card overflows. */
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  min-height: var(--body-min-h);
+  scroll-padding-block: var(--roll-h);
+  padding-block: var(--roll-h);
+}
+
+.day-roll {
+  flex: 0 0 auto;
+  height: var(--roll-h);
+  background: linear-gradient(180deg,
+    var(--soot) 0 12%,
+    var(--bark) 12% 30%,
+    var(--leather) 30% 44%,
+    var(--gold) 44% 56%,
+    var(--leather) 56% 70%,
+    var(--bark) 70% 88%,
+    var(--soot) 88% 100%);
+  clip-path: polygon(
+    var(--roll-step) 0,
+    calc(100% - var(--roll-step)) 0,
+    calc(100% - var(--roll-step)) var(--roll-step),
+    100% var(--roll-step),
+    100% calc(var(--roll-h) - var(--roll-step)),
+    calc(100% - var(--roll-step)) calc(var(--roll-h) - var(--roll-step)),
+    calc(100% - var(--roll-step)) var(--roll-h),
+    var(--roll-step) var(--roll-h),
+    var(--roll-step) calc(var(--roll-h) - var(--roll-step)),
+    0 calc(var(--roll-h) - var(--roll-step)),
+    0 var(--roll-step),
+    var(--roll-step) var(--roll-step)
+  );
+}
+
+.calendar-weekdays {
+  display: grid;
+  /* Same track width and justification as .calendar-grid, or the day headers
+     drift out of alignment with the columns beneath them. */
+  grid-template-columns: repeat(7, 72px);
+  justify-content: center;
+  text-align: center;
+  font-weight: bold;
+  color: var(--bark);
+  margin-bottom: 0.25rem;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 72px);
+  justify-content: center;
+  gap: 6px;
+}
+
+.calendar-cell {
+  position: relative;
+  aspect-ratio: 1;
+  border: 1px solid var(--leather);
+  background: var(--bone);
+  cursor: pointer;
+  padding: 0;
+}
+
+.calendar-cell--padding {
+  background: var(--leather);
+  opacity: 0.35;
+  border-color: transparent;
+  cursor: default;
+}
+
+.calendar-cell--today {
+  box-shadow: inset 0 0 0 3px var(--gold);
+}
+
+.calendar-cell__day {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  font-size: 0.75rem;
+}
+
+.calendar-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.5rem;
+  color: var(--bark);
+}
+
+.calendar-cell--written {
+  background: var(--parchment);
+  filter: sepia(0.35) brightness(0.92);
+}
+
+.calendar-cell__sigil {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.day-toprow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.mood-picker {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.mood-picker__sigil {
+  background: var(--bone);
+  border: 1px solid var(--leather);
+  padding: 2px;
+  cursor: pointer;
+}
+
+.mood-picker__sigil--selected {
+  box-shadow: inset 0 0 0 2px var(--gold);
+}
+
+.mend-banner {
+  background: var(--rust);
+  color: var(--bone);
+  padding: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.day-textarea {
+  width: 100%;
+  min-height: 8rem;
+  box-sizing: border-box;
+  background: var(--bone);
+  border: 1px solid var(--leather);
+  font-family: 'VT323', monospace;
+  font-size: 1.1rem;
+  padding: 0.5rem;
+  margin-bottom: 0.5rem;
+  resize: vertical;
+}
+
+.pixel-canvas {
+  display: block;
+  margin: 0 auto 0.5rem;
+  /* outline, not border: it draws outside the box so the canvas stays exactly
+     576x384 and fits the interior. Not an inset box-shadow either — that would
+     paint over the outermost 2px of the drawing. */
+  outline: 2px solid var(--bark);
+  image-rendering: pixelated;
+}
+
+.tool-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.tool-rail__tools {
+  display: flex;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+
+.tool-rail__palette {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 2px;
+  max-width: 200px;
+}
+
+.tool-rail__palette button {
+  aspect-ratio: 1;
+  border: 1px solid var(--soot);
+  cursor: pointer;
+}
+
+.seal-status {
+  color: var(--bark);
+  font-style: italic;
+}
+
+.browser-gate,
+.choose-vault,
+.unseal-prompt {
+  max-width: 32rem;
+  margin: 4rem auto;
+  padding: 2rem;
+  background: var(--parchment);
+  border: 4px solid var(--leather);
+  text-align: center;
+}
+
+.burn-page-trigger {
+  background: var(--blood);
+  color: var(--bone);
+  border: none;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+
+.burn-page-confirm {
+  background: var(--rust);
+  color: var(--bone);
+  padding: 1rem;
+  margin-top: 0.5rem;
+}
+
+.calendar-banner,
+.day-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--blood);
+  color: var(--bone);
+  padding: 0.5rem 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.calendar-banner button,
+.day-banner button {
+  background: transparent;
+  border: none;
+  color: var(--bone);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+/* ---------------------------------------------------------------------------
+ * Stage. All geometry derives from the integer --stage-scale published by
+ * useStageScale. Never use transform: scale() here — it would scale the journal
+ * text and trap the fixed control layer.
+ * ------------------------------------------------------------------------ */
+
+:root {
+  --stage-scale: 4;
+}
+
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--soot);
+}
+
+.scene__backdrop {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(400 * var(--stage-scale) * 1px);
+  height: calc(248 * var(--stage-scale) * 1px);
+  margin-left: calc(-200 * var(--stage-scale) * 1px);
+  margin-top: calc(-124 * var(--stage-scale) * 1px);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  image-rendering: pixelated;
+}
+
+/* ---------------------------------------------------------------------------
+ * Flame flicker. Three canvases, each painted once, cross-faded by CSS alone —
+ * no requestAnimationFrame, no timers, no mutable animation state.
+ *
+ * The windows must tile the cycle exactly. A hard-stop pair such as
+ * `0%, 33% { opacity: 1 }` / `34%, 100% { opacity: 0 }` leaves a one-percent hole
+ * three times per rotation, during which the flame vanishes. A single threshold
+ * under steps(1, end) does not.
+ *
+ * The delays are counter-intuitive: layer k carries -(n - k + 1)/n x duration.
+ * Assigning -.2s to layer 2 and -.4s to layer 3 plays the frames back as 1, 3, 2.
+ * ------------------------------------------------------------------------ */
+
+@keyframes flame-frame {
+  0% { opacity: 1 }
+  33.3333% { opacity: 0 }
+}
+
+.flame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.flame-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  image-rendering: pixelated;
+  animation: flame-frame .6s steps(1, end) infinite;
+}
+
+.flame-layer:first-child { opacity: 1 }
+.flame-layer:nth-child(2) { animation-delay: -.4s }
+.flame-layer:nth-child(3) { animation-delay: -.2s }
+
+/* Two independent ways to still the motion; the system preference wins. */
+@media (prefers-reduced-motion: reduce) {
+  .flame-layer { animation: none }
+}
+:root.no-ambient-motion .flame-layer { animation: none }
+
+.motion-toggle {
+  background: none;
+  border: none;
+  color: var(--gold);
+  cursor: pointer;
+}
+
+/* ---------------------------------------------------------------------------
+ * Control layer. Fixed and out of flow, so an anchored element's DOM position no
+ * longer determines where it appears — which is what lets controls keep their
+ * existing tab order while moving onto the scene.
+ *
+ * `50%` rather than `50vw`: vw includes the scrollbar gutter in Chromium and
+ * would offset every anchor by half a scrollbar.
+ * ------------------------------------------------------------------------ */
+
+.control-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.anchored {
+  position: absolute;
+  left: calc(50% + var(--anchor-x) * var(--stage-scale) * 1px);
+  top: calc(50% + var(--anchor-y) * var(--stage-scale) * 1px);
+  width: calc(var(--anchor-w) * var(--stage-scale) * 1px);
+  height: calc(var(--anchor-h) * var(--stage-scale) * 1px);
+  pointer-events: auto;
+}
+
+.day-screen,
+.calendar-screen {
+  position: relative;
+  z-index: 1;
+}
+
+/* Below the card's own width the fixed tracks cannot fit, so the grid reverts
+   to fluid cells with the flat styling. Narrower than MIN_VIEWPORT (864x540),
+   so this never fires inside the supported stage range — it is wallpaper-mode
+   degradation only. */
+@media (max-width: 647px) {
+  .calendar-weekdays,
+  .calendar-grid {
+    grid-template-columns: repeat(7, 1fr);
+    justify-content: stretch;
+  }
+}

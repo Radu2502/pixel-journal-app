@@ -1,0 +1,61 @@
+# The Windows executable — decizii 50 — built where the toolchain already is.
+#
+# Started BY HAND, never on push: a build is a deliverable, and decizii 50 is
+# explicit that nothing about the gift is produced as a side effect. Run it from
+# the Actions tab ("Run workflow"), wait for the green tick, and download the
+# artifact named below from the run's summary page.
+#
+# Why a runner and not the devcontainer: the Rust toolchain for
+# `x86_64-pc-windows-msvc` does not exist there and a Linux→MSVC Tauri cross
+# build is experimental. `windows-latest` carries MSVC, WebView2 and Rust
+# already, so this is the one place the build is ordinary.
+#
+# `--no-bundle`: what she receives is ONE executable, run without installing
+# — a project decision. Tauri's bare build is exactly that; the NSIS
+# installer it would otherwise wrap around it is a second thing to explain.
+# WebView2 is part of Windows 10 and 11, so the bare exe needs nothing else.
+name: Executabil Windows
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      # What package-lock.json already declares, nothing more: the same rule
+      # `scripts/no-new-deps.sh` keeps at the desk.
+      - run: npm ci
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      # Cargo's own cache, keyed on the lockfile: the first build compiles
+      # Tauri's tree from source and takes a while; the next one does not.
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      # The page first, on the runner, the same `npm run build` as at the desk —
+      # type-check and all. tauri-action runs it through `beforeBuildCommand`.
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          args: --no-bundle
+
+      # The one file. Downloadable from the run's summary page for 90 days.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Jurnal-windows-x64
+          path: src-tauri/target/release/*.exe
+          if-no-files-found: error
